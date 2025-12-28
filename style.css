@@ -1,0 +1,368 @@
+:root {
+    --bg-color: #343541;
+    --chat-bg: #343541;
+    --user-msg-bg: #343541;
+    /* Often transparent in newer designs, or slightly different */
+    --ai-msg-bg: #444654;
+    /* Distinct background for AI usually in older versions, or just transparent now. Let's stick to distinct to be safe for "clear distinction" */
+
+    /* Let's Try a more modern "One dark background, bubbles or no bubbles" approach. 
+       Request said "Clear distinction". 
+       Common ChatGPT dark mode: 
+       Background: #343541
+       Sidebar: #202123
+       User Message: Transparent? Or subtle difference?
+       Actually, currently ChatGPT uses same bg for both often, 
+       just alignment or icons. 
+       But "Classic" styling had striped backgrounds.
+       Let's go with a cleaner modern look:
+       - App Bg: #212121 (Soft charcoal/black)
+       - User Bubble: #2F2F2F (Slightly lighter)
+       - AI Bubble: Transparent
+    */
+
+    --app-bg: #212121;
+    --surface-color: #2F2F2F;
+    /* Input bar, user bubbles */
+    --text-primary: #ECECEC;
+    --text-secondary: #B4B4B4;
+    --border-color: #424242;
+    --accent-color: #ECECEC;
+    /* White/Off-white icons */
+
+    --font-family: 'Söhne', 'Inter', -apple-system, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--app-bg);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    height: 100vh;
+    overflow: hidden;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* --- Header --- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--app-bg);
+    z-index: 10;
+}
+
+.model-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.model-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.model-status {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.connection-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #10a37f;
+    /* ChatGPT Green ish */
+    background: rgba(16, 163, 127, 0.1);
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background-color: currentColor;
+    border-radius: 50%;
+}
+
+/* --- Chat Area --- */
+.chat-scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 2rem;
+    scroll-behavior: smooth;
+}
+
+/* Empty State */
+.empty-state {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    gap: 1rem;
+}
+
+.logo-wrapper {
+    background-color: var(--surface-color);
+    padding: 12px;
+    border-radius: 50%;
+    color: var(--text-primary);
+}
+
+.empty-state h2 {
+    font-weight: 500;
+    font-size: 1.5rem;
+}
+
+/* Messages */
+.message-row {
+    width: 100%;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    /* Very subtle separation */
+}
+
+/* User Message */
+.message-row.user {
+    /* Often user messages in modern "Chat" UIs are aligned right or just distinct. 
+       ChatGPT standard: Full width, icon on left.
+       Let's stick to the Classic "Striped" or Modern "Plain" feel. 
+       User Request: "Message bubbles style" 
+       Okay, bubbles usually implies:
+         User: Right aligned bubble
+         AI: Left aligned bubble 
+       BUT "Looks like ChatGPT" usually implies full width rows.
+       Let's do a hybrid that feels very "ChatGPT":
+       - Full width rows? Or centered max-width container?
+       - Centered container is best for readability.
+    */
+    background-color: transparent;
+}
+
+.message-row.assistant {
+    background-color: rgba(255, 255, 255, 0.02);
+    /* Very subtle distinction */
+}
+
+.message-content-wrapper {
+    max-width: 768px;
+    margin: 0 auto;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    /* ChatGPT style is often rounded square */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.user .avatar {
+    background-color: #5436DA;
+    /* Generic User Purple */
+    color: white;
+}
+
+.assistant .avatar {
+    background-color: #10a37f;
+    /* AI Green */
+    color: white;
+}
+
+.message-text {
+    flex: 1;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+    position: relative;
+    /* For copy button */
+}
+
+/* Markdown styling approximation */
+.message-text p {
+    margin-bottom: 1em;
+}
+
+.message-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* Copy Button */
+.msg-copy-btn {
+    position: absolute;
+    top: 0;
+    right: -2rem;
+    /* Hanging outside if space permits, or inside top right */
+    opacity: 0;
+    transition: opacity 0.2s;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px;
+}
+
+.message-row:hover .msg-copy-btn {
+    opacity: 1;
+}
+
+.msg-copy-btn:hover {
+    color: var(--text-primary);
+}
+
+/* Thinking Indicator */
+.typing-gem {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.typing-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--text-secondary);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+/* --- Input Area --- */
+.input-container {
+    padding: 1rem 1.5rem 2rem;
+    background-image: linear-gradient(180deg, rgba(33, 33, 33, 0), var(--app-bg) 20%);
+}
+
+.input-box-wrapper {
+    max-width: 768px;
+    margin: 0 auto;
+    position: relative;
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: flex-end;
+    padding: 10px 12px;
+    transition: border-color 0.2s;
+}
+
+.input-box-wrapper:focus-within {
+    border-color: #8e8ea0;
+    /* Slightly lighter gray */
+}
+
+textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-height: 200px;
+    padding: 2px 0;
+    min-height: 24px;
+}
+
+textarea::placeholder {
+    color: #8e8ea0;
+}
+
+.send-btn {
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    padding: 4px 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 2px;
+}
+
+.send-btn:not(:disabled) {
+    background-color: #19c37d;
+    /* Active green */
+    color: white;
+}
+
+.send-btn:not(:disabled):hover {
+    background-color: #1a885d;
+}
+
+.send-btn:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+.footer-text {
+    text-align: center;
+    color: #6e6e80;
+    font-size: 0.75rem;
+    margin-top: 10px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #565869;
+    border-radius: 4px;
+}

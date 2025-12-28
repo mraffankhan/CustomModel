@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local GPT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Söhne:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Header -->
+        <header class="top-bar">
+            <div class="model-info">
+                <span class="model-name">Local GPT</span>
+                <span class="model-status">Local model • Private • Offline</span>
+            </div>
+            <div class="connection-status">
+                <span class="status-dot"></span>
+                <span>Local model connected</span>
+            </div>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-scroll-area" id="chat-container">
+            <!-- Welcome/Empty State -->
+            <div class="empty-state">
+                <div class="logo-wrapper">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"
+                            opacity="0.5" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <h2>How can I help you today?</h2>
+            </div>
+        </main>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <div class="input-box-wrapper">
+                <textarea id="user-input" placeholder="Message Local GPT..." rows="1" autofocus></textarea>
+                <button id="send-btn" class="send-btn" aria-label="Send message" disabled>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="footer-text">
+                Running locally on your machine.
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
